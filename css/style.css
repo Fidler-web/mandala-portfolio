@@ -1,0 +1,441 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --paper: #F7F9FB;
+  --surface: #FFFFFF;
+  --ink: #0F1B33;
+  --muted: #53627C;
+  --line: #D9E0EA;
+  --cobalt: #1D4ED8;
+  --cobalt-soft: #E8EFFE;
+  --green: #14804A;
+  --green-soft: #E3F4EA;
+  --amber: #8A5A00;
+  --amber-soft: #FFF1CC;
+
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-body);
+}
+
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--cobalt); }
+
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 249, 251, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 0.85rem;
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+
+nav a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+nav a:hover { color: var(--cobalt); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 4.5rem 0 5rem; overflow: hidden; }
+
+/* spreadsheet grid behind the hero, fading out downwards */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.formula {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  width: fit-content;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  overflow: hidden;
+}
+
+.fx {
+  padding: 0.45rem 0.8rem;
+  border-right: 1px solid var(--line);
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+  font-style: italic;
+}
+
+.formula-text {
+  box-sizing: content-box;
+  width: 45ch;
+  max-width: 100%;
+  padding: 0.45rem 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 2.2s steps(45) 0.3s both;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 45ch; }
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover { background: var(--ink); color: var(--surface); }
+
+.btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn.primary:hover { background: #163bb0; border-color: #163bb0; }
+
+/* photo (shows initials if images/profile.jpg is missing) */
+.photo {
+  margin: 0;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  background: var(--cobalt-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--cobalt-soft);
+  overflow: hidden;
+}
+
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.initials { display: none; }
+
+.photo.no-photo .initials {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 700 4.5rem var(--font-head);
+  color: var(--cobalt);
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+
+.split {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+
+.prose { max-width: 38rem; }
+.prose p:last-child { margin-bottom: 0; }
+
+.note { color: var(--muted); margin-top: 1.5rem; margin-bottom: 0; }
+.note.first { margin-top: 0; margin-bottom: 1.5rem; }
+
+/* ---------- Services ---------- */
+.service {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.5rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.service:first-child { padding-top: 0; }
+.service p { margin: 0; color: var(--muted); }
+
+/* ---------- Experience ---------- */
+.job {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.5rem 2rem;
+  padding-bottom: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.job:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+
+.job-date { margin: 0.25rem 0 0; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+
+.job h3 { margin-bottom: 0.75rem; }
+.job ul { padding-left: 1.1rem; }
+.job li { margin-bottom: 0.45rem; max-width: 40rem; }
+
+/* ---------- Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.project p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.project a { font-weight: 600; margin-top: auto; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip.live { background: var(--green-soft); color: var(--green); }
+.chip.progress { background: var(--amber-soft); color: var(--amber); }
+.chip.proposal { background: var(--cobalt-soft); color: var(--cobalt); }
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.tags li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+/* ---------- Skills ---------- */
+.skills { display: grid; gap: 1.5rem; }
+.skill-group h3 { margin-bottom: 0.6rem; font-size: 1rem; }
+
+/* ---------- Learning log ---------- */
+.log { list-style: none; }
+
+.log li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.log li:first-child { padding-top: 0; }
+.log time { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.log p { margin: 0; max-width: 40rem; }
+
+/* ---------- Contact ---------- */
+.contact-lead { font-size: 1.25rem; max-width: 34rem; margin-bottom: 1.5rem; }
+
+.contact-list { list-style: none; max-width: 34rem; }
+
+.contact-list li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-list span { color: var(--muted); }
+.contact-list a { font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+.site-footer p { margin: 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 820px) {
+  .site-header { position: static; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+
+  .hero { padding: 3rem 0 3.5rem; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .photo { justify-self: start; max-width: 240px; }
+
+  .split { grid-template-columns: 1fr; }
+  .service { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; }
+  .log li { grid-template-columns: 1fr; }
+  .contact-list li { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .formula-text { animation: none; }
+  .btn { transition: none; }
+}
+
+/* =========================================================
+   MULTI-PAGE + COLOUR CODING
+   Each area of my work has one colour, used on every page:
+   blue = IT support, violet = data and AI, green = Excel and Word,
+   orange = web and vibe coding.
+   ========================================================= */
+:root {
+  --support: #1D4ED8;  --support-soft: #E8EFFE;
+  --data: #6D28D9;     --data-soft: #EFE8FD;
+  --office: #14804A;   --office-soft: #E3F4EA;
+  --web: #B45309;      --web-soft: #FDF0DC;
+  --accent: var(--cobalt);
+  --accent-soft: var(--cobalt-soft);
+}
+
+/* each page sets its own accent with <body data-accent="..."> */
+body[data-accent="support"] { --accent: var(--support); --accent-soft: var(--support-soft); }
+body[data-accent="data"]    { --accent: var(--data);    --accent-soft: var(--data-soft); }
+body[data-accent="office"]  { --accent: var(--office);  --accent-soft: var(--office-soft); }
+body[data-accent="web"]     { --accent: var(--web);     --accent-soft: var(--web-soft); }
+
+nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+
+.btn.primary { background: var(--accent); border-color: var(--accent); }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+/* colour-coded rows on the home page */
+.area {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.4rem 2rem;
+  padding: 1.25rem 0 1.25rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 5px solid var(--c);
+}
+.area:first-child { padding-top: 1.25rem; }
+.area h3 { color: var(--c); }
+.area p { margin: 0 0 0.5rem; max-width: 38rem; }
+.area a { font-weight: 600; color: var(--c); }
+.area.support { --c: var(--support); }
+.area.data    { --c: var(--data); }
+.area.office  { --c: var(--office); }
+.area.web     { --c: var(--web); }
+
+/* project cards take the colour of their area */
+.project.support { border-top: 4px solid var(--support); }
+.project.data    { border-top: 4px solid var(--data); }
+.project.office  { border-top: 4px solid var(--office); }
+.project.web     { border-top: 4px solid var(--web); }
+
+/* short pull-out lines */
+.steps { list-style: none; max-width: 40rem; }
+.steps li { padding: 0.7rem 0 0.7rem 1rem; border-left: 3px solid var(--accent); margin-bottom: 0.6rem; background: var(--surface); }
+
+@media (max-width: 820px) {
+  .area { grid-template-columns: 1fr; }
+}
+
+/* ---------- Page heading used on every inner page ---------- */
+.page-head { position: relative; padding: 3.5rem 0 3rem; overflow: hidden; }
+.page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent);
+}
+.page-head .wrap { position: relative; }
+.page-head h1 { font-size: clamp(2rem, 5vw, 3rem); border-left: 6px solid var(--accent); padding-left: 1rem; margin-bottom: 1rem; }
+.page-head p { max-width: 36rem; margin: 0; font-size: 1.15rem; color: var(--muted); }
+.prose h3 { margin: 1.75rem 0 0.5rem; }
+.prose h3:first-child { margin-top: 0; }
+
+/* ---------- Colour-coded skill tags ---------- */
+.tags.support li { background: var(--support-soft); border-color: transparent; color: var(--support); }
+.tags.data li    { background: var(--data-soft);    border-color: transparent; color: var(--data); }
+.tags.office li  { background: var(--office-soft);  border-color: transparent; color: var(--office); }
+.tags.web li     { background: var(--web-soft);     border-color: transparent; color: var(--web); }
+.skill-group h3 { font-size: 1rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0 0 1.25rem; color: var(--muted); font-weight: 500; }
