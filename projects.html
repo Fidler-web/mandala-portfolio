@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Fidler Macsabwa Mandala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-accent="web">
+<div id="site-header"></div>
+<main>
+  <section class="page-head"><div class="wrap"><h1 id="title"></h1><p id="intro"></p></div></section>
+  <section class="section"><div class="wrap" id="view"></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+<script>
+// Edit this list to add or change a project.
+const projects = [
+ {id:"mpesa",area:"web",chip:"live",name:"M-Pesa expense tracker",type:"Built",status:"Live",
+  short:"Paste M-Pesa messages and see where the money went.",
+  problem:"M-Pesa messages record every payment, but adding them up by hand is slow.",
+  did:["Read pasted SMS text in the browser with regular expressions","Grouped spending into categories with totals and a chart over time","Counted the Fuliza fee in category totals and kept Fuliza out of the chart","Added dark mode and backup/restore"],
+  tools:"React, Vite, Tailwind, Vercel",next:"Reading bank and M-Shwari messages, which it misses today.",
+  link:"https://mpesa-tracker-ten.vercel.app"},
+ {id:"fitness",area:"web",chip:"progress",name:"Fitness guidance system",type:"Design and research",status:"Final year project",
+  short:"Guidance for home and gym workouts, plus membership tools for gym owners.",
+  problem:"Beginners often train without knowing correct form or what to do next.",
+  did:["Reviewed existing fitness apps and free video content","Drafted user questions for each group","Sketched the feature set and screen flow"],
+  tools:"Planned: Python, Django",next:"Build starts January 2027."},
+ {id:"bike",area:"office",chip:"proposal",name:"Bike rental and sales proposal",type:"Design and research",status:"Proposal with fieldwork",
+  short:"Fieldwork and a system proposal for a bike business near JKUAT.",
+  problem:"Losses came from forgotten M-Pesa payments and unrecorded repair jobs.",
+  did:["Made three visits over two weeks","Interviewed the owner, attendants and four customers","Mapped the current process","Recommended a manual payment log first and Daraja API later"],
+  tools:"Interviews, process mapping"},
+ {id:"genai",area:"data",chip:"proposal",name:"Generative AI adoption study",type:"Design and research",status:"Research proposal",
+  short:"What affects students’ use of generative AI for learning at JKUAT.",
+  problem:"Which factors influence adoption of generative AI in higher education?",
+  did:["Wrote the research proposal and prepared the presentation"],tools:"Word"}
+];
+const $ = id => document.getElementById(id);
+
+function list(){
+  $("title").textContent = "Projects";
+  $("intro").textContent = "Open a project to see the problem, what I did and what comes next.";
+  $("view").innerHTML = `<div class="project-grid">${projects.map(p => `
+    <article class="project ${p.area}">
+      <div class="project-top"><h3>${p.name}</h3><span class="chip ${p.chip}">${p.status}</span></div>
+      <p>${p.short}</p><a href="#${p.id}">View details →</a>
+    </article>`).join("")}</div>`;
+}
+
+function detail(i){
+  const p = projects[i];
+  const next = projects[(i + 1) % projects.length];
+  $("title").textContent = p.name;
+  $("intro").textContent = p.short;
+  $("view").innerHTML = `<div class="prose">
+    <h3>The problem</h3><p>${p.problem}</p>
+    <h3>What I did</h3><ul class="steps">${p.did.map(d => `<li>${d}</li>`).join("")}</ul>
+    <h3>Tools</h3><p>${p.tools}</p>
+    ${p.next ? `<h3>Next</h3><p>${p.next}</p>` : ""}
+    <div class="actions">
+      ${p.link ? `<a class="btn primary" href="${p.link}" target="_blank" rel="noopener">Open the live app</a>` : ""}
+      <a class="btn" href="#">All projects</a>
+      <a class="btn" href="#${next.id}">Next project →</a>
+    </div></div>`;
+}
+
+// The part after # picks the view, so the phone's back button works.
+function route(){
+  const i = projects.findIndex(p => p.id === location.hash.slice(1));
+  i < 0 ? list() : detail(i);
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

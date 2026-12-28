@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI builder | Fidler Macsabwa Mandala</title>
+  <meta name="description" content="How Fidler Macsabwa Mandala builds web tools with AI (vibe coding) and writes prompts, with the prompt that led to the LockIn flashcard trainer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-accent="web">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>AI builder</h1>
+        <p>I build web tools by directing an AI, and I write the prompts that make it useful. Here is how I found and started LockIn.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Vibe coding, my way</h2>
+        <div class="prose">
+          <p>Vibe coding means describing what you want and letting an AI write the code. The risk is ending up with files you cannot read and cannot fix. So I work in small steps. I ask for one piece, I read it, I run it in the browser, and when it breaks I read the error and write a better prompt.</p>
+          <p>LockIn, my flashcard trainer, and this portfolio were built like that. The AI wrote a lot of the code. I decided what to build, checked every file and fixed what did not work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Step one: find a project that fits one night</h2>
+        <div>
+          <p class="prose">I like to build small systems that I can finish in a single night. The hard part is choosing one. A weak prompt gets a weak list:</p>
+          <pre class="prompt weak">Give me an app idea.</pre>
+          <p class="prose">That returns generic ideas that ignore who I am, how long I have and what I can host for free. So I give the AI my situation and some rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>The prompt</h2>
+        <div>
+          <pre class="prompt" id="idea-prompt">ROLE
+You are a product coach for student developers. I learn by building small systems, one night each, and I put them in a portfolio for employers.
+
+ABOUT ME
+Final-year Business Information Technology student in Kenya. I am comfortable with HTML, CSS and a little JavaScript, and I use AI to help write code. I will read and test everything I build. I have about 8 hours, a laptop, and no money for hosting.
+
+THE BRIEF
+Suggest systems I can build overnight that help with a learning process, such as revision, note-taking or time use. The users are students ("comrades"). They study on phones and often have little data.
+
+RULES FOR EVERY IDEA
+- Finished in one night, in plain HTML, CSS and JavaScript, saved in the browser. No server and no paid service.
+- Solves a problem a student really has this week.
+- Has one clear rule or calculation at its centre, so there is real logic I can explain in an interview.
+- Can be tested in 10 minutes.
+
+WHAT I WANT BACK
+Four ideas. For each one: the problem, what the student does in the app, what I would build in the first two hours, the part most likely to go wrong, and what it shows an employer.
+Then tell me which one you would build first and why. Keep it short. No code yet.</pre>
+          <button class="copy" type="button" data-copy="idea-prompt">Copy prompt</button>
+          <ul class="steps">
+            <li>It tells the AI who I am and how much time I have, so the ideas are the right size.</li>
+            <li>It sets rules every idea has to pass, so I am not choosing between big projects I cannot finish.</li>
+            <li>It asks what is most likely to go wrong, so I know where to be careful before I start.</li>
+            <li>It asks for a recommendation and says no code yet, so I choose before anything gets built.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>The kind of answer it gives</h2>
+        <div>
+          <p class="note first">A shortened version of the shortlist.</p>
+
+          <div class="area web">
+            <h3>Flashcard trainer</h3>
+            <div>
+              <p><strong>Problem:</strong> students re-read notes and forget them a week later. <strong>In the app:</strong> add a card, flip it, rate how well you knew it, and the app decides when you see it again. <strong>First two hours:</strong> the card data and the function that works out the next review date. <strong>Likely to go wrong:</strong> the date calculation, such as cards shown too early. <strong>Shows an employer:</strong> real logic, data storage and testing.</p>
+            </div>
+          </div>
+
+          <div class="area" style="--c:var(--muted)">
+            <h3>Study-time tracker</h3>
+            <div>
+              <p><strong>Problem:</strong> students do not know where their day goes. <strong>In the app:</strong> start and stop a timer per subject, then see weekly totals. <strong>Likely to go wrong:</strong> the timer drifting when the phone sleeps.</p>
+            </div>
+          </div>
+
+          <div class="area" style="--c:var(--muted)">
+            <h3>Deadline board</h3>
+            <div>
+              <p><strong>Problem:</strong> assignment dates are scattered across class groups. <strong>In the app:</strong> add assignments with due dates, sorted by urgency and coloured by days left. <strong>Likely to go wrong:</strong> past-due items and date formats.</p>
+            </div>
+          </div>
+
+          <div class="area" style="--c:var(--muted)">
+            <h3>Past-paper drill</h3>
+            <div>
+              <p><strong>Problem:</strong> students practise questions but never track which topics they miss. <strong>In the app:</strong> mark each question right or wrong and see the weakest topics. <strong>Likely to go wrong:</strong> counting the statistics correctly.</p>
+            </div>
+          </div>
+
+          <p class="prose"><strong>Recommendation:</strong> build the flashcard trainer first. It has the clearest rule at its centre (when to show a card again), it works offline, and any student can use it the same night.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Why I chose LockIn</h2>
+        <div class="prose">
+          <p>My first thought was a time-management system for students. The shortlist showed me that a flashcard trainer was easier to finish in one night and had a clearer rule to build and test. I picked that one and named it LockIn.</p>
+          <p>Step two was the build prompt. I did not ask for the whole app. I asked for the data model for one card and the function that works out the next review date, and I tested that before anything else was written.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>What I check before I accept code</h2>
+        <div>
+          <ul class="steps">
+            <li>It runs, and the browser console shows no errors.</li>
+            <li>It works at phone width, not just on my laptop.</li>
+            <li>I can explain what each function does. If I cannot, I ask the AI to explain it again.</li>
+            <li>It does not send data anywhere I did not ask for.</li>
+            <li>I try to break it with an empty input, a very long input and a double click.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Prompts beyond building</h2>
+        <div class="prose">
+          <p>I review AI responses against written guidelines as paid work. That shows me every day how a small change in wording changes an answer, and what a vague instruction does to the result.</p>
+          <p>I also wrote the instructions for Nia, a Jotform AI agent that answers questions about campus, and tested it with real questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Next</h2>
+        <div class="actions">
+          <a class="btn primary" href="services.html">See services</a>
+          <a class="btn" href="contact.html">Contact me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/main.js"></script>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = document.getElementById(btn.dataset.copy).innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy prompt"; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
