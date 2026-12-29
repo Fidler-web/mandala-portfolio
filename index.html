@@ -3,12 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fidler Macsabwa Mandala | IT support, AI-assisted web building, data labelling</title>
-  <meta name="description" content="Portfolio of Fidler Macsabwa Mandala: IT support, vibe coding and prompt work, data labelling, and Excel and Word.">
+  <title>Fidler Macsabwa Mandala | Programming, web design, IT support</title>
+  <meta name="description" content="Portfolio of Fidler Macsabwa Mandala: programming, web design, IT support, data labelling and video editing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Figma home frame: portrait caption, wide-screen panel layouts */
+    .photo { position: relative; }
+    .photo::after { content: "FIG. 01 / PORTRAIT"; position: absolute; left: .6rem; bottom: .5rem; padding: .1rem .4rem; background: #0B1220cc; color: #83B5FF; font: .7rem var(--font-mono); }
+    .arrow { white-space: nowrap; font: .8rem var(--font-mono); }
+    @media (min-width: 821px) {
+      .skills-panel { display: grid; grid-template-columns: auto 1fr; column-gap: 2rem; align-items: center; }
+      .skills-panel .eyebrow { grid-column: 1 / -1; }
+      .skills-panel .skill-tags { margin: 0; }
+      .cta { display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: center; }
+      .cta .eyebrow, .cta h2, .cta p { grid-column: 1; }
+      .cta .actions { grid-column: 2; grid-row: 2 / 4; }
+    }
+  </style>
 </head>
 <body data-accent="support">
 
@@ -20,13 +34,14 @@
         <div class="hero-text">
           <div class="formula" aria-hidden="true">
             <span class="fx">fx</span>
-            <span class="formula-text">=SUPPORT(hospital) + REVIEW(ai) + BUILD(apps)</span>
+            <span class="formula-text">=SUPPORT(hospital) + BUILD(apps)</span>
           </div>
-          <h1>Fidler Macsabwa Mandala</h1>
-          <p class="lead">IT support, web building with AI, and data labelling. I am a final-year Business Information Technology student at JKUAT, based in Juja, Kenya.</p>
+          <p class="eyebrow">BIT STUDENT AT JKUAT / KENYA</p>
+          <h1>Tech that makes <span class="accent">work easier.</span></h1>
+          <p class="lead">I’m Fidler Macsabwa Mandala. Programming is at the core of what I do, from web design and building with AI to IT support, data labelling and video editing.</p>
           <div class="actions">
-            <a class="btn primary" href="contact.html">Hire me</a>
-            <a class="btn" href="projects.html">See my work</a>
+            <a class="btn primary" href="projects.html">View my projects</a>
+            <a class="btn" href="contact.html">Contact me</a>
           </div>
         </div>
         <figure class="photo">
@@ -37,73 +52,86 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap split">
-        <h2>What I do</h2>
-        <div>
-          <p class="note first">Each area has its own colour. You will see the same colours on every page.</p>
-
-          <div class="area support">
-            <h3>IT support</h3>
-            <div>
-              <p>I spent four months in the IT department at Kenyatta Teaching, Referral and Research Hospital. Slow computers, printers that would not print, networks that needed a reset, new installations. I logged every request in Excel, about 16 a day.</p>
-              <a href="experience.html">See the experience</a>
-            </div>
-          </div>
-
-          <div class="area web">
-            <h3>Vibe coding</h3>
-            <div>
-              <p>I build websites and small tools by telling an AI what I need, then reading the code, testing it in the browser and fixing what breaks. My M-Pesa expense tracker and this site were made that way. I do not ship anything I have not opened and understood.</p>
-              <a href="ai-builder.html">See how I build</a>
-            </div>
-          </div>
-
-          <div class="area data">
-            <h3>Prompts and AI review</h3>
-            <div>
-              <p>Reviewing AI answers against written guidelines is paid work for me. I also write clear instructions for AI tools and check what they give back before I use it.</p>
-              <a href="ai-builder.html">See the AI work</a>
-            </div>
-          </div>
-
-          <div class="area office">
-            <h3>Excel and Word</h3>
-            <div>
-              <p>Formulas, tidy tables, CVs, assignments and reports. I do this for students and small businesses, and I also coach people who want to learn it.</p>
-              <a href="services.html">See the services</a>
-            </div>
-          </div>
+        <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">01 / AREAS OF WORK</p>
+        <h2>How I can help</h2>
+        <div class="rows">
+          <a class="row" href="experience.html" style="--c:#83B5FF">
+            <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg></span><span><b>IT support</b>Troubleshoot everyday device, software and connectivity issues.</span><span class="arrow">01 ↗</span>
+          </a>
+          <a class="row" href="ai-builder.html" style="--c:#BEA8FF">
+            <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>Data &amp; AI</b>Label data against clear guidelines and review it for consistency.</span><span class="arrow">02 ↗</span>
+          </a>
+          <a class="row" href="services.html" style="--c:#7AE5A0">
+            <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></span><span><b>Excel &amp; Word</b>Organise information in Excel and format documents in Word.</span><span class="arrow">03 ↗</span>
+          </a>
+          <a class="row" href="ai-builder.html" style="--c:#FFCB75">
+            <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span><b>Programming &amp; web design</b>Design and build responsive pages with AI assistance.</span><span class="arrow">04 ↗</span>
+          </a>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap split">
-        <h2>How I use AI</h2>
-        <div>
-          <ul class="steps">
-            <li>I describe the user and the job of the page before I ask for any code.</li>
-            <li>I ask for small pieces, so I can read each one.</li>
-            <li>I ask the AI to explain what each part does, and I do not move on until I understand it.</li>
-            <li>I test in the browser. When something breaks, I read the error and write a better prompt.</li>
+      <div class="wrap">
+        <div class="panel skills-panel">
+          <p class="eyebrow">02 / TOOLKIT</p>
+          <h2>Skills I use</h2>
+          <ul class="skill-tags">
+            <li style="--c:#FFCB75">Programming</li>
+            <li style="--c:#FFCB75">Web design</li>
+            <li style="--c:#BEA8FF">AI-assisted building</li>
+            <li style="--c:#BEA8FF">Data labelling</li>
+            <li style="--c:#83B5FF">Troubleshooting</li>
+            <li style="--c:#7AE5A0">Microsoft Excel</li>
+            <li style="--c:#7AE5A0">Microsoft Word</li>
+            <li style="--c:#83B5FF">Video editing</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap split">
-        <h2>Work with me</h2>
-        <div>
-          <p class="prose">I am looking for IT support, data labelling and AI-related work, and I take Excel and Word jobs for clients right now. Tell me what you need and when you need it by.</p>
+      <div class="wrap">
+        <p class="eyebrow">03 / PROCESS</p>
+        <h2>How I use AI</h2>
+        <ul class="steps">
+            <li><b>I set the direction.</b> I decide what the page should do and how it should look, using my own content and a Figma design.</li>
+            <li><b>I build in small steps.</b> I make one change at a time and check it in Live Server before moving on.</li>
+            <li><b>I debug with evidence.</b> When something breaks, I check the browser console or terminal and share the exact error.</li>
+            <li><b>I ask why.</b> After a fix, I want to know what caused the problem so I can spot it next time.</li>
+            <li><b>I keep it accurate.</b> I match the wording to my real work and leave out projects that are not finished.</li>
+            <li><b>I ship and verify.</b> I commit with Git, push to GitHub and check the result.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="panel">
+          <p class="eyebrow">04 / VIDEO EDITING</p>
+          <h2>Watch my edits</h2>
+          <p>I edit videos with CapCut and DaVinci Resolve. You’ll find them in my Instagram Highlights (@fmacsabwa27). I’m also on TikTok as Fid (@fid5081).</p>
           <div class="actions">
-            <a class="btn primary" href="contact.html">Contact me</a>
-            <a class="btn" href="services.html">See services</a>
+            <a class="btn primary" href="https://www.instagram.com/fmacsabwa27" target="_blank" rel="noopener">See my edits on Instagram</a>
+            <a class="btn" href="https://www.tiktok.com/@fid5081" target="_blank" rel="noopener">See my edits on TikTok</a>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="panel cta">
+          <p class="eyebrow">05 / CONTACT</p>
+          <h2>Have a project in mind?</h2>
+          <p>Tell me what you are working on and where you need help.</p>
+          <div class="actions"><a class="btn primary" href="contact.html">Get in touch</a></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>

@@ -4,11 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Fidler Macsabwa Mandala</title>
-  <meta name="description" content="About Fidler Macsabwa Mandala: final-year Business Information Technology student at JKUAT, hospital IT support, AI review and web building.">
+  <meta name="description" content="About Fidler Macsabwa Mandala: BIT student at JKUAT working in programming, web design, IT support, data labelling and video editing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Follows the Figma Experience frame: plain page heading and a numbered timeline */
+    .page-head { padding: 3rem 0 1.5rem; }
+    .page-head::before { display: none; }
+    .page-head h1 { border: 0; padding: 0; }
+    .section { border: 0; padding: 0; }
+    .panel:not(.cta) { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 0 0 2rem 1.25rem; position: relative; }
+    .panel:not(.cta)::before { content: ""; position: absolute; left: -5px; top: .35rem; width: 9px; height: 9px; border-radius: 50%; background: #83B5FF; }
+    .cta { margin: 1rem 0 2.5rem; }
+    @media (min-width: 821px) {
+      .panel:not(.cta) { display: grid; grid-template-columns: 15rem 1fr; column-gap: 2rem; align-content: start; }
+      .panel:not(.cta) .eyebrow { grid-column: 1; grid-row: 1; }
+      .panel:not(.cta) h2 { grid-column: 2; grid-row: 1; }
+      .panel:not(.cta) .prose { grid-column: 2; }
+    }
+  </style>
 </head>
 <body>
 
@@ -17,123 +33,58 @@
   <main>
     <section class="page-head">
       <div class="wrap">
+        <p class="eyebrow">00 / ABOUT</p>
         <h1>About me</h1>
-        <p>A final-year student who fixes machines, reviews AI answers and builds small web tools.</p>
+        <p>A BIT student who writes code, designs web pages, fixes computers and edits video.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap split">
-        <h2>Who I am</h2>
-        <div class="prose">
-          <p>I am Fidler, a final-year Business Information Technology student at JKUAT main campus in Juja. Most of what I know, I learned by doing the work: fixing computers in a hospital, reviewing AI answers for online clients, and building small web tools until they ran properly.</p>
-          <p>My attachment was in the IT department at Kenyatta Teaching, Referral and Research Hospital. For four months I supported about 30 staff with slow computers, printer faults and network problems. I wrote every request down in Excel, about 16 a day, and I tried to fix each fault properly the first time so people did not have to call back about it.</p>
-          <p>Since September 2024 I have also worked remotely, reviewing AI responses, labelling data, writing, transcribing and recording video for online platforms. On the side I do Excel and Word work for students.</p>
-          <p>Lately I have been building small systems to practise. I use AI to help write the code, and I read it, run it and fix it before I call it finished.</p>
+      <div class="wrap">
+        <div class="panel">
+          <p class="eyebrow">01 / WHO I AM</p>
+          <h2>Who I am</h2>
+          <div class="prose">
+            <p>I am Fidler, a Business Information Technology student at JKUAT main campus in Juja. Programming runs through most of what I do now. I design web pages, build small tools and keep working on them until they run properly.</p>
+            <p>I use AI to help write code. I then read it, test it and fix what breaks. My M-Pesa expense tracker and this portfolio are two things I have built this way.</p>
+            <p>From May to August 2026 I was on attachment in the IT department at Kenyatta Teaching, Referral and Research Hospital. For four months I supported about 30 staff with slow computers, printer faults and network problems. I logged the requests in Excel, about 16 a day.</p>
+            <p>I have worked remotely since September 2024: reviewing AI responses, labelling data, writing, transcribing and recording video for online platforms. I also do Excel and Word work for students.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap split">
-        <h2>What it is like to work with me</h2>
-        <div>
-          <ul class="steps">
-            <li>I keep records. At the hospital I logged every support request, and I keep a dated learning log on this site.</li>
-            <li>I follow written guidelines. Reviewing AI answers means applying the same rules to the thousandth answer as to the first.</li>
-            <li>I read what I build. If an AI writes code for me, I understand it before I use it.</li>
-            <li>I handle private data carefully. At the hospital I worked with patient-flow data in the HMIS under its confidentiality rules.</li>
-          </ul>
+      <div class="wrap">
+        <div class="panel">
+          <p class="eyebrow">02 / BEYOND WORK</p>
+          <h2>Languages and interests</h2>
+          <div class="prose">
+            <p>I speak English, Swahili and Sheng, which helps with language-based data work and with explaining technical problems in everyday words.</p>
+            <p>I edit videos, and fitness is one of my hobbies. My final-year project is a fitness guidance system for people training at home or in the gym.</p>
+            <p>My tools include VS Code, GitHub, Figma, Excel, Word, Draw.io, Jotform, DaVinci Resolve and CapCut.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap split">
-        <h2>Languages and interests</h2>
-        <div class="prose">
-          <p>I speak English and swahili. That helps with language-based data work, and with explaining technical things in words people actually use.</p>
-          <p>Fitness is one of my hobbies, and my final-year project is a fitness guidance system for people training at home or in the gym.</p>
-          <p>Tools I work with: Excel, Word, VS Code, GitHub, Draw.io, Jotform, DaVinci Resolve and CapCut.</p>
+      <div class="wrap">
+        <div class="panel cta">
+          <p class="eyebrow">03 / CONTACT</p>
+          <h2>Have a project in mind?</h2>
+          <p>I can help with web pages, IT support, data labelling, Excel and Word work, and video editing. Tell me what you need and when you need it.</p>
+          <div class="actions">
+            <a class="btn primary" href="contact.html">Contact me</a>
+            <a class="btn" href="experience.html">See my experience</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap split">
-        <h2>Next</h2>
-        <div class="actions">
-          <a class="btn primary" href="experience.html">See my experience</a>
-          <a class="btn" href="contact.html">Contact me</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <div id="site-footer"></div>
   <script src="js/main.js"></script>
- <script>
-(function(){
-// Edit this list to add or change a project.
-const projects = [
- {id:"mpesa",area:"web",chip:"live",name:"M-Pesa expense tracker",type:"Built",status:"Live",
-  short:"Paste M-Pesa messages and see where the money went.",
-  problem:"M-Pesa messages record every payment, but adding them up by hand is slow.",
-  did:["Read pasted SMS text in the browser with regular expressions","Grouped spending into categories with totals and a chart over time","Counted the Fuliza fee in category totals and kept Fuliza out of the chart","Added dark mode and backup/restore"],
-  tools:"React, Vite, Tailwind, Vercel",next:"Reading bank and M-Shwari messages, which it misses today.",
-  link:"https://mpesa-tracker-ten.vercel.app"},
- {id:"fitness",area:"web",chip:"progress",name:"Fitness guidance system",type:"Design and research",status:"Final year project",
-  short:"Guidance for home and gym workouts, plus membership tools for gym owners.",
-  problem:"Beginners often train without knowing correct form or what to do next.",
-  did:["Reviewed existing fitness apps and free video content","Drafted user questions for each group","Sketched the feature set and screen flow"],
-  tools:"Planned: Python, Django",next:"Build starts January 2027."},
- {id:"bike",area:"office",chip:"proposal",name:"Bike rental and sales proposal",type:"Design and research",status:"Proposal with fieldwork",
-  short:"Fieldwork and a system proposal for a bike business near JKUAT.",
-  problem:"Losses came from forgotten M-Pesa payments and unrecorded repair jobs.",
-  did:["Made three visits over two weeks","Interviewed the owner, attendants and four customers","Mapped the current process","Recommended a manual payment log first and Daraja API later"],
-  tools:"Interviews, process mapping"},
- {id:"genai",area:"data",chip:"proposal",name:"Generative AI adoption study",type:"Design and research",status:"Research proposal",
-  short:"What affects students’ use of generative AI for learning at JKUAT.",
-  problem:"Which factors influence adoption of generative AI in higher education?",
-  did:["Wrote the research proposal and prepared the presentation"],tools:"Word"}
-];
-const byId = id => document.getElementById(id);
-
-function showList(){
-  byId("title").textContent = "Projects";
-  byId("intro").textContent = "Open a project to see the problem, what I did and what comes next.";
-  byId("view").innerHTML = `<div class="project-grid">${projects.map(p => `
-    <article class="project ${p.area}">
-      <div class="project-top"><h3>${p.name}</h3><span class="chip ${p.chip}">${p.status}</span></div>
-      <p>${p.short}</p><a href="#${p.id}">View details →</a>
-    </article>`).join("")}</div>`;
-}
-
-function showDetail(i){
-  const p = projects[i];
-  const next = projects[(i + 1) % projects.length];
-  byId("title").textContent = p.name;
-  byId("intro").textContent = p.short;
-  byId("view").innerHTML = `<div class="prose">
-    <h3>The problem</h3><p>${p.problem}</p>
-    <h3>What I did</h3><ul class="steps">${p.did.map(d => `<li>${d}</li>`).join("")}</ul>
-    <h3>Tools</h3><p>${p.tools}</p>
-    ${p.next ? `<h3>Next</h3><p>${p.next}</p>` : ""}
-    <div class="actions">
-      ${p.link ? `<a class="btn primary" href="${p.link}" target="_blank" rel="noopener">Open the live app</a>` : ""}
-      <a class="btn" href="#">All projects</a>
-      <a class="btn" href="#${next.id}">Next project →</a>
-    </div></div>`;
-}
-
-function route(){
-  const i = projects.findIndex(p => p.id === location.hash.slice(1));
-  i < 0 ? showList() : showDetail(i);
-  scrollTo(0, 0);
-}
-addEventListener("hashchange", route);
-route();
-})();
-</script>
 </body>
-</html>>
+</html>
