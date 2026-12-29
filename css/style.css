@@ -452,3 +452,33 @@ nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(-
   .project-grid { grid-template-columns: 1fr; }
   .formula-text { width: auto; white-space: normal; animation: none; }
 }
+
+/* ---------- Figma theme: paste at the very bottom of style.css ---------- */
+:root {
+  color-scheme: dark;
+  --paper: #0B1220;   --surface: #111A2E;
+  --ink: #E6ECF5;     --muted: #8FA0BF;    --line: #22304D;
+  --cobalt: #83B5FF;  --cobalt-soft: rgba(59,130,246,.13);
+  --green: #7AE5A0;   --green-soft: rgba(34,197,94,.12);
+  --amber: #FFCB75;   --amber-soft: rgba(245,158,11,.12);
+  --support: #83B5FF; --support-soft: rgba(59,130,246,.13);
+  --data: #BEA8FF;    --data-soft: rgba(139,92,246,.13);
+  --office: #7AE5A0;  --office-soft: rgba(34,197,94,.12);
+  --web: #FFCB75;     --web-soft: rgba(245,158,11,.12);
+}
+
+.site-header { background: rgba(11,18,32,.94); }
+nav a { padding: .4rem .6rem; border-radius: 6px; }
+nav a[aria-current="page"] { color: #83B5FF; background: rgba(59,130,246,.13); box-shadow: none; }
+
+h1, h2, h3 { letter-spacing: -.03em; }
+
+.btn { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.btn:hover { background: var(--line); color: var(--ink); }
+.btn.primary { background: #3B82F6; border-color: #3B82F6; color: #07111F; }
+.btn.primary:hover { background: #83B5FF; border-color: #83B5FF; color: #07111F; }
+
+.project, .formula, .photo, .steps li, .area { border-radius: 8px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--c); padding: 1rem; margin-bottom: .5rem; }
+.area:first-of-type { padding-top: 1rem; }
+.photo { box-shadow: 0 0 45px rgba(59,130,246,.18); }
