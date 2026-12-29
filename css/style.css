@@ -531,3 +531,43 @@ h1, h2, h3 { letter-spacing: -.03em; }
 .panel h2 { margin-bottom: .75rem; }
 .panel.cta { border-color: #3B82F6; background: var(--cobalt-soft); }
 .cta .actions { margin-top: 1rem; }
+/* ---------- Blue-led portfolio identity ---------- */
+
+:root {
+  --brand-blue: #83B5FF;
+  --brand-blue-soft: rgba(59,130,246,.13);
+}
+
+body {
+  --accent: var(--brand-blue);
+  --accent-soft: var(--brand-blue-soft);
+}
+
+.hero {
+  background: linear-gradient(
+    135deg,
+    rgba(59,130,246,.09),
+    transparent 65%
+  );
+}
+
+.hero h1 .accent {
+  color: var(--brand-blue);
+}
+
+.hero .formula {
+  border-color: rgba(131,181,255,.35);
+}
+
+.section h2 {
+  color: var(--ink);
+}
+
+.row:hover {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 15px rgba(59,130,246,.10);
+}
+
+.panel.cta {
+  border-color: var(--brand-blue);
+}
