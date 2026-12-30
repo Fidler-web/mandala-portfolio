@@ -1,0 +1,157 @@
+/* Uses the site's colours. The second value covers projects.html,
+   which has its own variable names. */
+.chat-toggle,
+.chat-panel {
+  position: fixed;
+  right: 16px;
+  z-index: 100;
+  font-family: var(--font-body, "Public Sans", sans-serif);
+}
+
+.chat-toggle {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent, #83B5FF);
+  color: #07111F;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chat-panel {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  width: min(340px, 100% - 32px);
+  padding: 16px;
+  border: 1px solid var(--line, #22304D);
+  border-radius: 8px;
+  background: var(--surface, #111A2E);
+  color: var(--ink, var(--text, #E6ECF5));
+}
+
+/* Room to scroll the footer above the button. */
+body {
+  padding-bottom: 80px;
+}
+
+/* Long lists scroll inside the panel on short screens. */
+.chat-panel {
+  box-sizing: border-box;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* The display rules above must not override the hidden attribute. */
+.chat-panel[hidden] {
+  display: none;
+}
+
+.chat-reply p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.chat-link {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--accent, #83B5FF);
+  font-weight: 600;
+}
+
+.chat-question {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #22304D);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* A rounded banner with a slow glow. */
+.chat-toggle {
+  border-radius: 24px;
+  cursor: pointer;
+  background: linear-gradient(120deg, var(--accent, #83B5FF), #7FF0F5);
+}
+
+/* Jonasi stands to the left of the banner. */
+.robot {
+  position: absolute;
+  right: calc(100% + 8px);
+  bottom: 0;
+  width: 44px;
+  height: 64px;
+  perspective: 300px;
+}
+
+.robot-head {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 32px;
+  height: 32px;
+  transform-style: preserve-3d;
+  transform: rotateX(-10deg) rotateY(25deg);
+}
+
+.robot-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #83B5FF;
+  border-radius: 7px;
+  background: #16233F;
+}
+
+.robot-face:nth-child(1) {
+  /* front face: two eyes */
+  background:
+    radial-gradient(circle at 30% 45%, #7FF0F5 3px, transparent 4px),
+    radial-gradient(circle at 70% 45%, #7FF0F5 3px, transparent 4px),
+    #0B1220;
+  transform: translateZ(16px);
+}
+.robot-face:nth-child(2) { transform: rotateY(90deg) translateZ(16px); }
+.robot-face:nth-child(3) { transform: rotateY(180deg) translateZ(16px); }
+.robot-face:nth-child(4) { transform: rotateY(-90deg) translateZ(16px); }
+.robot-face:nth-child(5) { transform: rotateX(90deg) translateZ(16px); }
+.robot-face:nth-child(6) { transform: rotateX(-90deg) translateZ(16px); }
+
+.robot-body {
+  position: absolute;
+  left: 9px;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(90deg, #3B82F6, #16233F);
+}
+
+.robot-arm {
+  position: absolute;
+  left: 32px;
+  bottom: 15px;
+  width: 22px;
+  height: 7px;
+  border-radius: 4px;
+  background: #83B5FF;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-toggle { animation: glow 2.5s ease-in-out infinite; }
+  .robot-head { animation: look 4s ease-in-out infinite alternate; }
+}
+
+@keyframes glow {
+  50% { box-shadow: 0 0 18px var(--accent, #83B5FF); }
+}
+
+@keyframes look {
+  from { transform: rotateX(-10deg) rotateY(-30deg); }
+  to { transform: rotateX(-10deg) rotateY(30deg); }
+}
